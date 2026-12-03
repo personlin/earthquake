@@ -1,0 +1,35 @@
+name: Mainroad theme lint
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'themes/Mainroad/**'
+      - '.github/workflows/mainroad-lint.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'themes/Mainroad/**'
+      - '.github/workflows/mainroad-lint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: themes/Mainroad
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '>=24.14.0 <25'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
